@@ -1,0 +1,143 @@
+{
+  "name": "CorpAssist AI - Atendimento Corporativo e Escalonamento Automatizado",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "corpassist-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Webhook - Receber Solicitação Interna",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst question = (body.question || '').trim();\nif (question.length < 5) {\n  throw new Error('Pergunta inválida: informe pelo menos 5 caracteres.');\n}\nreturn [{\n  json: {\n    question,\n    user_id: body.user_id || 'colaborador.n8n',\n    department_hint: body.department_hint || null,\n    received_at: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node-validate-input",
+      "name": "Validar e Normalizar Entrada",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8000/api/v1/ask",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{$env.CORPASSIST_API_KEY || 'corpassist-dev-key-2026'}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $json.question, user_id: $json.user_id, department_hint: $json.department_hint }) }}",
+        "options": {
+          "retry": {
+            "enabled": true,
+            "maxTries": 3,
+            "waitBetweenTries": 1000
+          },
+          "timeout": 25000
+        }
+      },
+      "id": "node-call-corpassist",
+      "name": "HTTP Request - Consultar CorpAssist AI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.automation.escalated }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-if-escalated",
+      "name": "IF - Requer Escalonamento Humano?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [980, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst ticket = (data.automation.tickets_created && data.automation.tickets_created[0]) || {};\nreturn [{\n  json: {\n    channel: '#alertas-triagem-corporativa',\n    priority: ticket.priority || 'P2 - Normal',\n    ticket_id: ticket.ticket_id || 'N/A',\n    department: data.department,\n    trace_id: data.trace_id,\n    message: `[CorpAssist AI] Escalonamento automático (${ticket.priority || 'P2'}) para ${data.department}. Pergunta: ${data.question}`\n  }\n}];"
+      },
+      "id": "node-prepare-escalation-alert",
+      "name": "Formatar Alerta de Escalonamento (Slack/Email)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1240, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nreturn [{\n  json: {\n    interaction_id: data.interaction_id,\n    trace_id: data.trace_id,\n    status: 'RESOLVED_LOGGED',\n    department: data.department,\n    confidence_score: data.confidence_score,\n    logged_at: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node-log-resolved",
+      "name": "Registrar Interação Resolvida (Planilha/DB)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1240, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $('HTTP Request - Consultar CorpAssist AI').item.json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-respond-webhook",
+      "name": "Responder ao Solicitante",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1520, 300]
+    }
+  ],
+  "connections": {
+    "Webhook - Receber Solicitação Interna": {
+      "main": [[{ "node": "Validar e Normalizar Entrada", "type": "main", "index": 0 }]]
+    },
+    "Validar e Normalizar Entrada": {
+      "main": [[{ "node": "HTTP Request - Consultar CorpAssist AI", "type": "main", "index": 0 }]]
+    },
+    "HTTP Request - Consultar CorpAssist AI": {
+      "main": [[{ "node": "IF - Requer Escalonamento Humano?", "type": "main", "index": 0 }]]
+    },
+    "IF - Requer Escalonamento Humano?": {
+      "main": [
+        [{ "node": "Formatar Alerta de Escalonamento (Slack/Email)", "type": "main", "index": 0 }],
+        [{ "node": "Registrar Interação Resolvida (Planilha/DB)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Formatar Alerta de Escalonamento (Slack/Email)": {
+      "main": [[{ "node": "Responder ao Solicitante", "type": "main", "index": 0 }]]
+    },
+    "Registrar Interação Resolvida (Planilha/DB)": {
+      "main": [[{ "node": "Responder ao Solicitante", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": ["Sprint-07", "CorpAssist-AI", "Automacao-IA"]
+}

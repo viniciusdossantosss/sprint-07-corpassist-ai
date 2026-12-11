@@ -1,0 +1,7 @@
+doc_code,department,canal_atendimento,email_contato,ramal_ou_telefone,horario_atendimento,sla_primeira_resposta,escopo_atendimento
+CAT-OPS-008,Recursos Humanos,Portal MeuRH / Canal #gente-gestao,rh@nexustech.com.br,Ramal 2100,Segunda a Sexta das 08h30 às 17h30,4 horas úteis,"Férias, licenças, benefícios, folha de pagamento, onboarding e ponto eletrônico"
+CAT-OPS-008,Financeiro,Portal Expensify Nexus / Canal #financeiro,financeiro@nexustech.com.br,Ramal 3200,Segunda a Sexta das 09h00 às 18h00,4 horas úteis,"Reembolso de despesas, adiantamentos de viagem, notas fiscais e contas a pagar"
+CAT-OPS-008,Tecnologia da Informação,Portal ServiceNow Nexus / Canal #suporte-ti,servicedesk@nexustech.com.br,Ramal 4000,Segunda a Sexta das 08h00 às 20h00 (Plantão P1 24x7),15 min (P1) / 30 min (P2) / 4h (P3),"Reset de senha, MFA, VPN, notebooks, softwares e infraestrutura"
+CAT-OPS-008,Segurança da Informação,Canal #seguranca-csirt / Botão Phishing,seguranca@nexustech.com.br,0800-777-4099 (24x7),Plantão 24 horas por dia / 7 dias por semana,15 minutos,"Incidentes de segurança, perda/roubo de notebook, phishing, LGPD e vazamentos"
+CAT-OPS-008,Compras e Suprimentos,Portal ERP NexusProcure,compras@nexustech.com.br,Ramal 3500,Segunda a Sexta das 09h00 às 18h00,1 dia útil,"Requisições de compra, cotações, contratos com fornecedores e homologação"
+CAT-OPS-008,Jurídico e Compliance,Portal LegalDesk,juridico@nexustech.com.br,Ramal 2800,Segunda a Sexta das 09h00 às 18h00,1 dia útil,"Revisão de contratos, trabalho remoto no exterior, pareceres LGPD e ética"

@@ -1,0 +1,210 @@
+{
+  "Comment": "CorpAssist AI - Máquina de Estados AWS Step Functions (ASL) para atendimento automatizado de procedimentos corporativos",
+  "StartAt": "ValidateAndNormalizeRequest",
+  "States": {
+    "ValidateAndNormalizeRequest": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:corpassist-validate-input",
+      "ResultPath": "$.validated",
+      "Catch": [
+        {
+          "ErrorEquals": ["ValidationError"],
+          "ResultPath": "$.error",
+          "Next": "ReturnValidationError"
+        }
+      ],
+      "Next": "RetrieveKnowledgeContext"
+    },
+    "RetrieveKnowledgeContext": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:corpassist-rag-retriever",
+      "ResultPath": "$.rag",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed", "ServiceUnavailable"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "InvokeAIModelWithRetry"
+    },
+    "InvokeAIModelWithRetry": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:corpassist-invoke-ai",
+      "ResultPath": "$.ai",
+      "Retry": [
+        {
+          "ErrorEquals": ["AIRateLimitError", "AITimeoutError", "AIServiceUnavailableError"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.ai_error",
+          "Next": "ExecuteGroundedFallback"
+        }
+      ],
+      "Next": "EvaluatePolicyAndConfidence"
+    },
+    "ExecuteGroundedFallback": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:corpassist-local-fallback",
+      "ResultPath": "$.ai",
+      "Next": "EvaluatePolicyAndConfidence"
+    },
+    "EvaluatePolicyAndConfidence": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.validated.is_security_incident",
+          "BooleanEquals": true,
+          "Next": "PersistAndEscalateSecurityP1"
+        },
+        {
+          "Variable": "$.rag.top_score",
+          "NumericLessThan": 0.35,
+          "Next": "PersistAndEscalateHumanP2"
+        }
+      ],
+      "Default": "PersistAndNotifyResolved"
+    },
+    "PersistAndEscalateSecurityP1": {
+      "Type": "Parallel",
+      "Branches": [
+        {
+          "StartAt": "SaveInteractionDynamoDB_P1",
+          "States": {
+            "SaveInteractionDynamoDB_P1": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::dynamodb:putItem",
+              "Parameters": {
+                "TableName": "CorpAssistInteractions",
+                "Item": {
+                  "interaction_id": { "S.$": "$.interaction_id" },
+                  "status": { "S": "ESCALATED_P1" }
+                }
+              },
+              "End": true
+            }
+          }
+        },
+        {
+          "StartAt": "PublishSecurityIncidentEvent",
+          "States": {
+            "PublishSecurityIncidentEvent": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::events:putEvents",
+              "Parameters": {
+                "Entries": [
+                  {
+                    "Source": "corpassist.workflow",
+                    "DetailType": "security.incident.detected",
+                    "Detail.$": "$"
+                  }
+                ]
+              },
+              "End": true
+            }
+          }
+        }
+      ],
+      "Next": "WorkflowCompleted"
+    },
+    "PersistAndEscalateHumanP2": {
+      "Type": "Parallel",
+      "Branches": [
+        {
+          "StartAt": "SaveInteractionDynamoDB_P2",
+          "States": {
+            "SaveInteractionDynamoDB_P2": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::dynamodb:putItem",
+              "Parameters": {
+                "TableName": "CorpAssistInteractions",
+                "Item": {
+                  "interaction_id": { "S.$": "$.interaction_id" },
+                  "status": { "S": "ESCALATED_P2" }
+                }
+              },
+              "End": true
+            }
+          }
+        },
+        {
+          "StartAt": "PublishHumanEscalationEvent",
+          "States": {
+            "PublishHumanEscalationEvent": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::events:putEvents",
+              "Parameters": {
+                "Entries": [
+                  {
+                    "Source": "corpassist.workflow",
+                    "DetailType": "interaction.escalated",
+                    "Detail.$": "$"
+                  }
+                ]
+              },
+              "End": true
+            }
+          }
+        }
+      ],
+      "Next": "WorkflowCompleted"
+    },
+    "PersistAndNotifyResolved": {
+      "Type": "Parallel",
+      "Branches": [
+        {
+          "StartAt": "SaveInteractionDynamoDB_OK",
+          "States": {
+            "SaveInteractionDynamoDB_OK": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::dynamodb:putItem",
+              "Parameters": {
+                "TableName": "CorpAssistInteractions",
+                "Item": {
+                  "interaction_id": { "S.$": "$.interaction_id" },
+                  "status": { "S": "RESOLVED" }
+                }
+              },
+              "End": true
+            }
+          }
+        },
+        {
+          "StartAt": "PublishResolvedEvent",
+          "States": {
+            "PublishResolvedEvent": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::events:putEvents",
+              "Parameters": {
+                "Entries": [
+                  {
+                    "Source": "corpassist.workflow",
+                    "DetailType": "interaction.resolved",
+                    "Detail.$": "$"
+                  }
+                ]
+              },
+              "End": true
+            }
+          }
+        }
+      ],
+      "Next": "WorkflowCompleted"
+    },
+    "ReturnValidationError": {
+      "Type": "Fail",
+      "Error": "InvalidUserInput",
+      "Cause": "A entrada do usuário não atendeu aos critérios de validação."
+    },
+    "WorkflowCompleted": {
+      "Type": "Succeed"
+    }
+  }
+}

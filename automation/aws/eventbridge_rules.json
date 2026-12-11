@@ -1,0 +1,55 @@
+{
+  "event_bus_name": "nexustech-corpassist-bus",
+  "rules": [
+    {
+      "Name": "RULE_SECURITY_INCIDENT_P1",
+      "Description": "Aciona imediatamente o CSIRT e abre chamado P1 quando há suspeita de incidente de segurança ou perda de equipamento.",
+      "EventPattern": {
+        "source": ["corpassist.workflow"],
+        "detail-type": ["security.incident.detected"]
+      },
+      "Targets": [
+        {
+          "Id": "sns-csirt-alert",
+          "Arn": "arn:aws:sns:us-east-1:000000000000:nexustech-csirt-p1-alerts"
+        },
+        {
+          "Id": "lambda-create-servicenow-p1",
+          "Arn": "arn:aws:lambda:us-east-1:000000000000:function:corpassist-create-ticket"
+        }
+      ]
+    },
+    {
+      "Name": "RULE_LOW_CONFIDENCE_ESCALATION_P2",
+      "Description": "Abre ticket de triagem humana quando o score RAG fica abaixo de 0.35 ou o tema não consta na base de conhecimento.",
+      "EventPattern": {
+        "source": ["corpassist.workflow"],
+        "detail-type": ["interaction.escalated"]
+      },
+      "Targets": [
+        {
+          "Id": "lambda-create-ticket-p2",
+          "Arn": "arn:aws:lambda:us-east-1:000000000000:function:corpassist-create-ticket"
+        },
+        {
+          "Id": "sqs-department-triage",
+          "Arn": "arn:aws:sqs:us-east-1:000000000000:nexustech-triage-queue"
+        }
+      ]
+    },
+    {
+      "Name": "RULE_INTERACTION_RESOLVED_AUDIT",
+      "Description": "Envia telemetria e confirmação para auditoria corporativa em atendimentos resolvidos automaticamente.",
+      "EventPattern": {
+        "source": ["corpassist.workflow"],
+        "detail-type": ["interaction.resolved"]
+      },
+      "Targets": [
+        {
+          "Id": "firehose-audit-datalake",
+          "Arn": "arn:aws:firehose:us-east-1:000000000000:deliverystream/corpassist-audit-stream"
+        }
+      ]
+    }
+  ]
+}

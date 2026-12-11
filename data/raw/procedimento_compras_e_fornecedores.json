@@ -1,0 +1,55 @@
+{
+  "doc_code": "PROC-COMP-007",
+  "title": "Procedimento de Compras Corporativas, Cotações e Alçadas de Aprovação",
+  "department": "Compras e Suprimentos",
+  "version": "2.6",
+  "updated_at": "2026-02-08",
+  "owner": "Gerência de Compras e Controladoria",
+  "keywords": [
+    "compras",
+    "fornecedores",
+    "cotacao",
+    "alcada",
+    "aprovacao",
+    "pedido de compra",
+    "homologacao",
+    "contrato",
+    "orcamento"
+  ],
+  "sections": [
+    {
+      "section_title": "Regras Gerais de Solicitação de Compra",
+      "content": "Toda aquisição de bens, serviços recorrentes ou softwares corporativos deve ser iniciada por meio de uma Requisição de Compra (RC) no portal ERP NexusProcure antes da contratação ou emissão de nota fiscal. Contratações realizadas sem Pedido de Compra (PO) previamente aprovado estão sujeitas a bloqueio de pagamento e apuração de compliance."
+    },
+    {
+      "section_title": "Alçadas de Aprovação e Exigência de Cotações",
+      "approval_tiers": [
+        {
+          "faixa": "Até R$ 5.000,00",
+          "cotacoes_minimas": 1,
+          "aprovadores": "Gestor do Centro de Custo",
+          "prazo_sla_compras": "2 dias úteis",
+          "observacao": "Permitida compra direta com fornecedor homologado mediante justificativa de preço de mercado."
+        },
+        {
+          "faixa": "De R$ 5.000,01 até R$ 50.000,00",
+          "cotacoes_minimas": 3,
+          "aprovadores": "Gestor do Centro de Custo + Gerente de Compras + Diretor da Área",
+          "prazo_sla_compras": "5 dias úteis",
+          "observacao": "Obrigatório apresentar mapa comparativo técnico-comercial com no mínimo 3 (três) cotações válidas de fornecedores distintos, salvo carta de exclusividade validada pelo Jurídico."
+        },
+        {
+          "faixa": "Acima de R$ 50.000,00",
+          "cotacoes_minimas": 3,
+          "aprovadores": "Diretor da Área + CFO (Diretoria Financeira) + Comitê de Compras (e CEO acima de R$ 250.000,00)",
+          "prazo_sla_compras": "10 dias úteis",
+          "observacao": "Exige processo formal de RFP/RFI conduzido por Compras, minuta contratual revisada pelo Jurídico e due diligence de Compliance/LGPD."
+        }
+      ]
+    },
+    {
+      "section_title": "Homologação de Novos Fornecedores e Condições de Pagamento",
+      "content": "Novos fornecedores devem preencher o cadastro no Portal de Fornecedores anexando Cartão CNPJ, Contrato Social, Certidões Negativas (Federal, FGTS e Trabalhista) e dados bancários de titularidade do mesmo CNPJ. O prazo de homologação cadastral é de até 3 dias úteis. A condição padrão de pagamento da NexusTech é de 30 (trinta) dias corridos após o recebimento definitivo e emissão da Nota Fiscal, exclusivamente nas janelas de pagamento das quartas e sextas-feiras."
+    }
+  ]
+}

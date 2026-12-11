@@ -1,0 +1,17 @@
+# Ambientes virtuais e cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Segredos locais (nunca versionar chaves de API!)
+.env
+.env.local
+
+# Bancos temporários e arquivos de runtime transitórios
+*.sqlite-journal
+*.tmp
+.DS_Store
+Thumbs.db

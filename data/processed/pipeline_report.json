@@ -1,0 +1,32 @@
+{
+  "status": "SUCCESS",
+  "trace_id": "trc-14f8812a19f9",
+  "executed_at": "2026-12-11T19:05:19.515112+00:00",
+  "raw_directory": "G:\\Meu Drive\\Sprint-07\\data\\raw",
+  "processed_directory": "G:\\Meu Drive\\Sprint-07\\data\\processed",
+  "documents_processed": 8,
+  "chunks_generated": 30,
+  "vocabulary_size": 895,
+  "formats": [
+    "csv",
+    "json",
+    "markdown"
+  ],
+  "departments": [
+    "Compras e Suprimentos",
+    "Financeiro",
+    "Operações Corporativas",
+    "Recursos Humanos",
+    "Segurança da Informação",
+    "Tecnologia da Informação"
+  ],
+  "average_quality_score": 1.0,
+  "stage_timings_ms": {
+    "ingest_ms": 83.35,
+    "catalog_ms": 10.73,
+    "transform_chunk_ms": 2.85,
+    "index_ms": 43.93,
+    "load_sqlite_ms": 51.63
+  },
+  "total_duration_ms": 210.74
+}

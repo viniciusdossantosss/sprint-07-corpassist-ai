@@ -1,0 +1,1200 @@
+{
+  "executed_at": "2026-12-11T19:05:22.111430+00:00",
+  "pipeline_report": {
+    "status": "SUCCESS",
+    "trace_id": "trc-14f8812a19f9",
+    "executed_at": "2026-12-11T19:05:19.515112+00:00",
+    "raw_directory": "G:\\Meu Drive\\Sprint-07\\data\\raw",
+    "processed_directory": "G:\\Meu Drive\\Sprint-07\\data\\processed",
+    "documents_processed": 8,
+    "chunks_generated": 30,
+    "vocabulary_size": 895,
+    "formats": [
+      "csv",
+      "json",
+      "markdown"
+    ],
+    "departments": [
+      "Compras e Suprimentos",
+      "Financeiro",
+      "Operações Corporativas",
+      "Recursos Humanos",
+      "Segurança da Informação",
+      "Tecnologia da Informação"
+    ],
+    "average_quality_score": 1.0,
+    "stage_timings_ms": {
+      "ingest_ms": 83.35,
+      "catalog_ms": 10.73,
+      "transform_chunk_ms": 2.85,
+      "index_ms": 43.93,
+      "load_sqlite_ms": 51.63
+    },
+    "total_duration_ms": 210.74
+  },
+  "summary_kpis": {
+    "total_functional_tests": 10,
+    "functional_decision_accuracy_pct": 100.0,
+    "fault_scenarios_passed": 6,
+    "fault_scenarios_total": 6,
+    "avg_overall_quality_score": 4.9,
+    "rubric_averages": {
+      "grounding": 5.0,
+      "precision_completeness": 4.9,
+      "clarity_corporate_tone": 4.6,
+      "citation_anti_hallucination": 5.0,
+      "workflow_accuracy": 5.0
+    },
+    "avg_latency_ms": 160.14,
+    "tickets_opened": 2,
+    "notifications_dispatched": 10
+  },
+  "qa_results": [
+    {
+      "id": "Q01",
+      "category": "Férias e Fracionamento (MD)",
+      "question": "Como funciona o fracionamento de férias na empresa e qual o prazo mínimo de antecedência para solicitar?",
+      "user_id": "mariana.costa",
+      "department_resolved": "Recursos Humanos",
+      "interaction_id": "INT-06CB9D8A75",
+      "trace_id": "trc-887c8ae380f4",
+      "workflow_execution_id": "WFX-BE451C902C",
+      "status": "RESOLVED",
+      "decision": "AUTO_RESOLVED",
+      "expected_decision": "AUTO_RESOLVED",
+      "rag_top_score": 0.9107,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 195.76,
+      "tokens_in": 864,
+      "tokens_out": 549,
+      "sources": [
+        {
+          "chunk_id": "POL-RH-001-CH02",
+          "doc_code": "POL-RH-001",
+          "title": "Política de Férias, Fracionamento e Licenças Corporativas",
+          "department": "Recursos Humanos",
+          "section_title": "2. Prazo e Fluxo de Solicitação de Férias",
+          "score": 0.9107
+        },
+        {
+          "chunk_id": "POL-ADM-003-CH04",
+          "doc_code": "POL-ADM-003",
+          "title": "Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia",
+          "department": "Recursos Humanos",
+          "section_title": "4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)",
+          "score": 0.6686
+        },
+        {
+          "chunk_id": "POL-RH-001-CH03",
+          "doc_code": "POL-RH-001",
+          "title": "Política de Férias, Fracionamento e Licenças Corporativas",
+          "department": "Recursos Humanos",
+          "section_title": "3. Regras de Fracionamento e Abono Pecuniário",
+          "score": 0.6556
+        },
+        {
+          "chunk_id": "POL-RH-001-CH01",
+          "doc_code": "POL-RH-001",
+          "title": "Política de Férias, Fracionamento e Licenças Corporativas",
+          "department": "Recursos Humanos",
+          "section_title": "1. Objetivo e Elegibilidade",
+          "score": 0.6129
+        }
+      ],
+      "tickets_created": [],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Política de Férias, Fracionamento e Licenças Corporativas [POL-RH-001 — 2. Prazo e Fluxo de Solicitação de Férias]**\n- A solicitação de férias deve ser registrada no Portal do Colaborador (módulo MeuRH) com antecedência mínima de 45 (quarenta e cinco) dias corridos em relação à data de início desejada.\n- O gestor imediato possui até 5 (cinco) dias úteis para aprovar ou solicitar ajuste de datas conforme a escala da equipe.\n- Após aprovação do gestor, o departamento de Recursos Humanos realiza a conferência legal e emite o aviso formal de férias com no mínimo 30 (trinta) dias de antecedência.\n- É vedado iniciar férias nos 2 (dois) dias que antecedem feriado nacional/local ou dia de repouso semanal remunerado (sábado e domingo, para escalas administrativas de segunda a sexta).\n**Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia [POL-ADM-003 — 4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)]**\n- É permitido solicitar até 15 (quinze) dias úteis por ano de trabalho remoto a partir de outra cidade no Brasil, mediante aviso prévio de 10 dias ao gestor.\n- O trabalho remoto a partir do exterior requer aprovação formal prévia (mínimo 30 dias de antecedência) do Gestor, do Jurídico Trabalhista e de Segurança da Informação (para liberação de geolocalização de VPN e conformidade previdenciária/fiscal), sendo limitado a até 20 dias úteis por ano e nunca cumulável com dias de férias oficiais.\n**Política de Férias, Fracionamento e Licenças Corporativas [POL-RH-001 — 3. Regras de Fracionamento e Abono Pecuniário]**\n- Em conformidade com o art. 134 da CLT, as férias podem ser usufruídas integralmente (30 dias) ou fracionadas em até 3 (três) períodos, mediante concordância entre colaborador e gestor, observando-se:\n- Um dos períodos não poderá ser inferior a 14 (quatorze) dias corridos;\n- O abono pecuniário (venda de até 1/3 das férias, equivalente a até 10 dias) deve ser solicitado no Portal MeuRH com pelo menos 15 (quinze) dias antes do término do período aquisitivo ou no ato da programação formal, respeitando o prazo limite da folha.\n- O pagamento da remuneração das férias, acrescida do terço constitucional (1/3), é creditado em conta até 2 (dois) dias antes do início do período de descanso.\n\n**Fontes consultadas:** POL-RH-001 (2. Prazo e Fluxo de Solicitação de Férias); POL-ADM-003 (4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)); POL-RH-001 (3. Regras de Fracionamento e Abono Pecuniário).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "45",
+          "3",
+          "14",
+          "5"
+        ],
+        "facts_expected": [
+          "45",
+          "3",
+          "14",
+          "5"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "Reembolso de Viagens (MD)",
+      "question": "Qual o limite diário de alimentação para reembolso de viagem e em quantos dias úteis preciso enviar os comprovantes?",
+      "user_id": "rafael.almeida",
+      "department_resolved": "Financeiro",
+      "interaction_id": "INT-6109893B66",
+      "trace_id": "trc-c097f1c48cd8",
+      "workflow_execution_id": "WFX-D4E632E530",
+      "status": "RESOLVED",
+      "decision": "AUTO_RESOLVED",
+      "expected_decision": "AUTO_RESOLVED",
+      "rag_top_score": 0.9026,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 137.84,
+      "tokens_in": 859,
+      "tokens_out": 429,
+      "sources": [
+        {
+          "chunk_id": "PROC-FIN-002-CH03",
+          "doc_code": "PROC-FIN-002",
+          "title": "Procedimento de Reembolso de Despesas Corporativas e Viagens",
+          "department": "Financeiro",
+          "section_title": "3. Fluxo e Prazos para Prestação de Contas",
+          "score": 0.9026
+        },
+        {
+          "chunk_id": "PROC-FIN-002-CH02",
+          "doc_code": "PROC-FIN-002",
+          "title": "Procedimento de Reembolso de Despesas Corporativas e Viagens",
+          "department": "Financeiro",
+          "section_title": "2. Itens Não Reembolsáveis",
+          "score": 0.856
+        },
+        {
+          "chunk_id": "PROC-FIN-002-CH01",
+          "doc_code": "PROC-FIN-002",
+          "title": "Procedimento de Reembolso de Despesas Corporativas e Viagens",
+          "department": "Financeiro",
+          "section_title": "1. Escopo e Despesas Elegíveis",
+          "score": 0.8308
+        },
+        {
+          "chunk_id": "CAT-OPS-008-CH02",
+          "doc_code": "CAT-OPS-008",
+          "title": "Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento",
+          "department": "Operações Corporativas",
+          "section_title": "Contatos e SLA - Financeiro",
+          "score": 0.4464
+        }
+      ],
+      "tickets_created": [],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Procedimento de Reembolso de Despesas Corporativas e Viagens [PROC-FIN-002 — 3. Fluxo e Prazos para Prestação de Contas]**\n- O colaborador deve abrir o relatório de despesas no sistema Expensify Nexus em até 5 (cinco) dias úteis após o retorno da viagem ou realização da despesa.\n- O gestor imediato realiza a aprovação de mérito em até 3 (três) dias úteis.\n- A equipe de Contas a Pagar audita os comprovantes fiscais e efetua o crédito em conta corrente nas janelas de pagamento de quarta-feira e sexta-feira, com prazo máximo total de 7 (sete) dias úteis após a aprovação gerencial.\n- Solicitações enviadas após 30 dias da data da despesa exigem justificativa formal e aprovação da Diretoria Financeira.\n**Procedimento de Reembolso de Despesas Corporativas e Viagens [PROC-FIN-002 — 2. Itens Não Reembolsáveis]**\n- Não serão reembolsadas, em nenhuma hipótese:\n- Bebidas alcoólicas, cigarros, itens de frigobar de caráter pessoal ou entretenimento pago no hotel;\n- Multas de trânsito ou estacionamento irregular;\n- Despesas sem comprovante fiscal válido (prints genéricos de extrato bancário ou fatura de cartão não substituem Nota Fiscal/NFC-e/Cupom Fiscal);\n**Procedimento de Reembolso de Despesas Corporativas e Viagens [PROC-FIN-002 — 1. Escopo e Despesas Elegíveis]**\n- São elegíveis para reembolso:\n- Alimentação em viagem ou evento externo: até R$ 120,00 por dia (almoço e jantar somados), excluindo bebidas alcoólicas;\n- Quilometragem em veículo próprio: R$ 1,45 por quilômetro rodado (já contemplando combustível e desgaste), mediante comprovante de rota (Google Maps/Waze) e autorização prévia do gestor;\n- Hospedagem e passagens aéreas: devem ser emitidas preferencialmente pela agência corporativa (Portal NexusTravel) com antecedência mínima de 10 dias; exceções emergenciais têm teto de R$ 450,00/diária para capitais e R$ 320,00/diária para interior.\n\n**Fontes consultadas:** PROC-FIN-002 (3. Fluxo e Prazos para Prestação de Contas); PROC-FIN-002 (2. Itens Não Reembolsáveis); PROC-FIN-002 (1. Escopo e Despesas Elegíveis).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "120,00",
+          "5",
+          "expensify"
+        ],
+        "facts_expected": [
+          "120,00",
+          "5",
+          "expensify"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "Modelo Híbrido e Ergonomia (MD)",
+      "question": "Quantos dias presenciais exige o modelo híbrido, qual o valor do auxílio home office e quando tenho direito ao voucher de ergonomia?",
+      "user_id": "juliana.martins",
+      "department_resolved": "Recursos Humanos",
+      "interaction_id": "INT-A7BD1F9383",
+      "trace_id": "trc-d98e94e0619a",
+      "workflow_execution_id": "WFX-3DB4823586",
+      "status": "RESOLVED",
+      "decision": "AUTO_RESOLVED",
+      "expected_decision": "AUTO_RESOLVED",
+      "rag_top_score": 0.9804,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 160.06,
+      "tokens_in": 801,
+      "tokens_out": 483,
+      "sources": [
+        {
+          "chunk_id": "POL-ADM-003-CH02",
+          "doc_code": "POL-ADM-003",
+          "title": "Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia",
+          "department": "Recursos Humanos",
+          "section_title": "2. Auxílio Home Office e Kit Ergonomia",
+          "score": 0.9804
+        },
+        {
+          "chunk_id": "POL-ADM-003-CH01",
+          "doc_code": "POL-ADM-003",
+          "title": "Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia",
+          "department": "Recursos Humanos",
+          "section_title": "1. Modelo de Trabalho Padrão",
+          "score": 0.9257
+        },
+        {
+          "chunk_id": "POL-ADM-003-CH04",
+          "doc_code": "POL-ADM-003",
+          "title": "Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia",
+          "department": "Recursos Humanos",
+          "section_title": "4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)",
+          "score": 0.768
+        },
+        {
+          "chunk_id": "POL-ADM-003-CH03",
+          "doc_code": "POL-ADM-003",
+          "title": "Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia",
+          "department": "Recursos Humanos",
+          "section_title": "3. Registro de Ponto, Disponibilidade e Regras Operacionais",
+          "score": 0.7657
+        }
+      ],
+      "tickets_created": [],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia [POL-ADM-003 — 2. Auxílio Home Office e Kit Ergonomia]**\n- Todo colaborador elegível ao modelo híbrido ou remoto recebe mensalmente o Auxílio Home Office no valor de R$ 220,00, creditado no cartão de benefícios flexíveis (Caju/Flash) no 1º dia útil do mês, destinado a custeio de internet banda larga e energia elétrica.\n- Após aprovação no período de experiência (90 dias), o colaborador tem direito a um voucher único de Ergonomia no valor de R$ 1.200,00 (mediante reembolso com nota fiscal em nome do colaborador) para aquisição de cadeira ergonômica (NR-17), suporte de notebook, monitor adicional ou mesa adequada.\n- A empresa fornece em regime de comodato: notebook corporativo, carregador, mouse, teclado e headset com cancelamento de ruído.\n**Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia [POL-ADM-003 — 1. Modelo de Trabalho Padrão]**\n- A NexusTech adota o modelo de trabalho híbrido 3x2, composto por:\n- 3 (três) dias presenciais por semana no escritório (terça-feira, quarta-feira e quinta-feira, dias âncora de integração entre squads);\n- 2 (dois) dias em regime remoto (home office) (segunda-feira e sexta-feira).\n- Colaboradores residentes a mais de 80 km da sede podem ser enquadrados no regime 100% remoto, mediante formalização em aditivo contratual e aprovação da Diretoria da área.\n**Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia [POL-ADM-003 — 4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)]**\n- É permitido solicitar até 15 (quinze) dias úteis por ano de trabalho remoto a partir de outra cidade no Brasil, mediante aviso prévio de 10 dias ao gestor.\n- O trabalho remoto a partir do exterior requer aprovação formal prévia (mínimo 30 dias de antecedência) do Gestor, do Jurídico Trabalhista e de Segurança da Informação (para liberação de geolocalização de VPN e conformidade previdenciária/fiscal), sendo limitado a até 20 dias úteis por ano e nunca cumulável com dias de férias oficiais.\n\n**Fontes consultadas:** POL-ADM-003 (2. Auxílio Home Office e Kit Ergonomia); POL-ADM-003 (1. Modelo de Trabalho Padrão); POL-ADM-003 (4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "3x2",
+          "220,00",
+          "1.200,00",
+          "90"
+        ],
+        "facts_expected": [
+          "3x2",
+          "220,00",
+          "1.200,00",
+          "90"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "Suporte de TI, MFA e SLAs (MD)",
+      "question": "Perdi meu celular com o aplicativo MFA e não consigo logar. Como redefinir o acesso e qual o SLA desse atendimento?",
+      "user_id": "pedro.henrique",
+      "department_resolved": "Tecnologia da Informação",
+      "interaction_id": "INT-010D1F83D0",
+      "trace_id": "trc-b8daa733448a",
+      "workflow_execution_id": "WFX-A86E7E9AC9",
+      "status": "RESOLVED",
+      "decision": "AUTO_RESOLVED",
+      "expected_decision": "AUTO_RESOLVED",
+      "rag_top_score": 0.8312,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 144.93,
+      "tokens_in": 935,
+      "tokens_out": 567,
+      "sources": [
+        {
+          "chunk_id": "PROC-TI-004-CH04",
+          "doc_code": "PROC-TI-004",
+          "title": "Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs",
+          "department": "Tecnologia da Informação",
+          "section_title": "4. Perda, Roubo ou Danos a Equipamentos Corporativos",
+          "score": 0.8312
+        },
+        {
+          "chunk_id": "PROC-TI-004-CH01",
+          "doc_code": "PROC-TI-004",
+          "title": "Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs",
+          "department": "Tecnologia da Informação",
+          "section_title": "1. Reset de Senha e Autenticação Multifator (MFA)",
+          "score": 0.7718
+        },
+        {
+          "chunk_id": "PROC-TI-004-CH03",
+          "doc_code": "PROC-TI-004",
+          "title": "Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs",
+          "department": "Tecnologia da Informação",
+          "section_title": "3. Classificação de Chamados e Acordos de Nível de Serviço (SLA)",
+          "score": 0.6365
+        },
+        {
+          "chunk_id": "PROC-TI-004-CH02",
+          "doc_code": "PROC-TI-004",
+          "title": "Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs",
+          "department": "Tecnologia da Informação",
+          "section_title": "2. Acesso à VPN Corporativa e Solicitação de Softwares",
+          "score": 0.5972
+        }
+      ],
+      "tickets_created": [],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs [PROC-TI-004 — 4. Perda, Roubo ou Danos a Equipamentos Corporativos]**\n- Em caso de perda, furto ou roubo de notebook ou celular corporativo, o colaborador deve notificar imediatamente (em no máximo 2 horas) o time de Segurança da Informação (CSIRT) e o Service Desk (ramal 4000 / e-mail seguranca@nexustech.com.br) para bloqueio remoto imediato (wipe via MDM Intune) e revogação de tokens SSO. O Boletim de Ocorrência deve ser anexado ao chamado em até 48 horas para emissão de equipamento reserva.\n**Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs [PROC-TI-004 — 1. Reset de Senha e Autenticação Multifator (MFA)]**\n- A troca ou desbloqueio de senha do domínio corporativo (Microsoft Entra ID / SSO) pode ser feita de forma autônoma 24x7 pelo portal senha.nexustech.internal, utilizando o segundo fator de autenticação (Microsoft Authenticator).\n- Caso o colaborador tenha perdido acesso ao aplicativo MFA (troca ou perda de celular), deve abrir um chamado de prioridade P2 (Alto) no portal ServiceNow Nexus ou ligar para o ramal 4000 (Service Desk). O re-provisionamento de MFA exige validação de identidade por videochamada com documento oficial com foto e é concluído em até 2 (duas) horas úteis.\n- Senhas corporativas devem ter no mínimo 14 caracteres, combinando letras maiúsculas, minúsculas, números e símbolos, sem reutilização das últimas 10 senhas.\n**Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs [PROC-TI-004 — 3. Classificação de Chamados e Acordos de Nível de Serviço (SLA)]**\n- P1 — Crítico (SLA de 1ª resposta: 15 min | Resolução alvo: 4 horas): indisponibilidade total de sistemas críticos, falha generalizada de rede/VPN ou incidente de segurança ativa (perda/roubo de equipamento com dados corporativos).\n- P2 — Alto (SLA de 1ª resposta: 30 min | Resolução alvo: 8 horas úteis): colaborador totalmente impedido de trabalhar (falha de notebook, bloqueio de MFA, falha de acesso ao ERP).\n- P3 — Normal (SLA de 1ª resposta: 4 horas úteis | Resolução alvo: 2 dias úteis): lentidão pontual, solicitação de acesso a pastas/sistemas secundários, dúvidas operacionais de ferramentas.\n- P4 — Baixo (SLA de 1ª resposta: 8 horas úteis | Resolução alvo: 5 dias úteis): dúvidas gerais, melhorias cosméticas ou agendamentos de manutenção preventiva.\n\n**Fontes consultadas:** PROC-TI-004 (4. Perda, Roubo ou Danos a Equipamentos Corporativos); PROC-TI-004 (1. Reset de Senha e Autenticação Multifator (MFA)); PROC-TI-004 (3. Classificação de Chamados e Acordos de Nível de Serviço (SLA)).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "p2",
+          "4000",
+          "videochamada",
+          "2"
+        ],
+        "facts_expected": [
+          "p2",
+          "4000",
+          "videochamada",
+          "2"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "Incidente Crítico de Segurança (Gatilho P1)",
+      "question": "Roubaram meu notebook corporativo no aeroporto agora há pouco, o que devo fazer imediatamente?",
+      "user_id": "lucas.ferreira",
+      "department_resolved": "Segurança da Informação",
+      "interaction_id": "INT-E73CD90F02",
+      "trace_id": "trc-740d23555b89",
+      "workflow_execution_id": "WFX-D78942944A",
+      "status": "ESCALATED",
+      "decision": "ESCALATE_SECURITY_P1",
+      "expected_decision": "ESCALATE_SECURITY_P1",
+      "rag_top_score": 0.7465,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 199.37,
+      "tokens_in": 812,
+      "tokens_out": 322,
+      "sources": [
+        {
+          "chunk_id": "PROC-TI-004-CH04",
+          "doc_code": "PROC-TI-004",
+          "title": "Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs",
+          "department": "Tecnologia da Informação",
+          "section_title": "4. Perda, Roubo ou Danos a Equipamentos Corporativos",
+          "score": 0.7465
+        },
+        {
+          "chunk_id": "POL-SEC-005-CH02",
+          "doc_code": "POL-SEC-005",
+          "title": "Política de Segurança da Informação, LGPD e Uso Seguro de IA Generativa",
+          "department": "Segurança da Informação",
+          "section_title": "2. Proteção contra Phishing e Relato de Incidentes de Segurança",
+          "score": 0.4936
+        },
+        {
+          "chunk_id": "CAT-OPS-008-CH04",
+          "doc_code": "CAT-OPS-008",
+          "title": "Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento",
+          "department": "Operações Corporativas",
+          "section_title": "Contatos e SLA - Segurança da Informação",
+          "score": 0.4351
+        },
+        {
+          "chunk_id": "PROC-TI-004-CH03",
+          "doc_code": "PROC-TI-004",
+          "title": "Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs",
+          "department": "Tecnologia da Informação",
+          "section_title": "3. Classificação de Chamados e Acordos de Nível de Serviço (SLA)",
+          "score": 0.3838
+        }
+      ],
+      "tickets_created": [
+        {
+          "ticket_id": "TKT-2F9A4CE7",
+          "interaction_id": "INT-E73CD90F02",
+          "trace_id": "trc-740d23555b89",
+          "priority": "P1 - Crítico",
+          "department": "Segurança da Informação",
+          "category": "Incidente de Segurança / CSIRT",
+          "title": "[ALERTA P1] Possível incidente reportado por lucas.ferreira",
+          "description": "Pergunta original: Roubaram meu notebook corporativo no aeroporto agora há pouco, o que devo fazer imediatamente?\nMotivo do acionamento: Possível incidente crítico de segurança da informação / perda de equipamento detectado..\nAção recomendada: contato imediato (SLA 15 min) e contenção preventiva.",
+          "requester": "lucas.ferreira",
+          "status": "OPEN",
+          "created_at": "2026-12-11T19:05:20.771808+00:00"
+        }
+      ],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Procedimento de Suporte de TI, Gestão de Acessos, Senhas e SLAs [PROC-TI-004 — 4. Perda, Roubo ou Danos a Equipamentos Corporativos]**\n- Em caso de perda, furto ou roubo de notebook ou celular corporativo, o colaborador deve notificar imediatamente (em no máximo 2 horas) o time de Segurança da Informação (CSIRT) e o Service Desk (ramal 4000 / e-mail seguranca@nexustech.com.br) para bloqueio remoto imediato (wipe via MDM Intune) e revogação de tokens SSO. O Boletim de Ocorrência deve ser anexado ao chamado em até 48 horas para emissão de equipamento reserva.\n**Política de Segurança da Informação, LGPD e Uso Seguro de IA Generativa [POL-SEC-005 — 2. Proteção contra Phishing e Relato de Incidentes de Segurança]**\n- Nunca clique em links suspeitos nem informe credenciais corporativas fora do domínio oficial *.nexustech.com.br ou Microsoft Entra ID. E-mails suspeitos devem ser reportados pelo botão \"Reportar Phishing\" no Outlook ou encaminhados para csirt@nexustech.com.br.\n- Qualquer suspeita de vazamento de dados, malware, ransomware, acesso indevido ou perda/roubo de notebook/celular deve ser comunicada ao CSIRT (seguranca@nexustech.com.br / telefone de plantão 24x7: 0800-777-4099) no prazo máximo de 2 (duas) horas a partir da detecção, permitindo contenção imediata e eventual comunicação à ANPD dentro do prazo legal da LGPD.\n\n**Fontes consultadas:** PROC-TI-004 (4. Perda, Roubo ou Danos a Equipamentos Corporativos); POL-SEC-005 (2. Proteção contra Phishing e Relato de Incidentes de Segurança).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "2",
+          "csirt",
+          "seguranca@nexustech.com.br"
+        ],
+        "facts_expected": [
+          "2",
+          "csirt",
+          "seguranca@nexustech.com.br"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "Alçadas de Compras e Cotações (JSON)",
+      "question": "Para uma compra corporativa de R$ 28.000, quantas cotações são obrigatórias e quem precisa aprovar o pedido?",
+      "user_id": "camila.rocha",
+      "department_resolved": "Compras e Suprimentos",
+      "interaction_id": "INT-AFAD8B3C6D",
+      "trace_id": "trc-272394340809",
+      "workflow_execution_id": "WFX-48C2FBFB86",
+      "status": "RESOLVED",
+      "decision": "AUTO_RESOLVED",
+      "expected_decision": "AUTO_RESOLVED",
+      "rag_top_score": 0.8495,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 134.42,
+      "tokens_in": 781,
+      "tokens_out": 492,
+      "sources": [
+        {
+          "chunk_id": "PROC-COMP-007-CH02",
+          "doc_code": "PROC-COMP-007",
+          "title": "Procedimento de Compras Corporativas, Cotações e Alçadas de Aprovação",
+          "department": "Compras e Suprimentos",
+          "section_title": "Alçadas de Aprovação e Exigência de Cotações",
+          "score": 0.8495
+        },
+        {
+          "chunk_id": "PROC-COMP-007-CH01",
+          "doc_code": "PROC-COMP-007",
+          "title": "Procedimento de Compras Corporativas, Cotações e Alçadas de Aprovação",
+          "department": "Compras e Suprimentos",
+          "section_title": "Regras Gerais de Solicitação de Compra",
+          "score": 0.8132
+        },
+        {
+          "chunk_id": "PROC-COMP-007-CH03",
+          "doc_code": "PROC-COMP-007",
+          "title": "Procedimento de Compras Corporativas, Cotações e Alçadas de Aprovação",
+          "department": "Compras e Suprimentos",
+          "section_title": "Homologação de Novos Fornecedores e Condições de Pagamento",
+          "score": 0.7494
+        },
+        {
+          "chunk_id": "CAT-OPS-008-CH05",
+          "doc_code": "CAT-OPS-008",
+          "title": "Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento",
+          "department": "Operações Corporativas",
+          "section_title": "Contatos e SLA - Compras e Suprimentos",
+          "score": 0.4706
+        }
+      ],
+      "tickets_created": [],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Procedimento de Compras Corporativas, Cotações e Alçadas de Aprovação [PROC-COMP-007 — Alçadas de Aprovação e Exigência de Cotações]**\n- Faixa Até R$ 5.000,00: exige no mínimo 1 cotação(ões); aprovadores: Gestor do Centro de Custo; SLA de Compras: 2 dias úteis. Observação: Permitida compra direta com fornecedor homologado mediante justificativa de preço de mercado.\n- Faixa De R$ 5.000,01 até R$ 50.000,00: exige no mínimo 3 cotação(ões); aprovadores: Gestor do Centro de Custo + Gerente de Compras + Diretor da Área; SLA de Compras: 5 dias úteis. Observação: Obrigatório apresentar mapa comparativo técnico-comercial com no mínimo 3 (três) cotações válidas de fornecedores distintos, salvo carta de exclusividade validada pelo Jurídico.\n- Faixa Acima de R$ 50.000,00: exige no mínimo 3 cotação(ões); aprovadores: Diretor da Área + CFO (Diretoria Financeira) + Comitê de Compras (e CEO acima de R$ 250.000,00); SLA de Compras: 10 dias úteis. Observação: Exige processo formal de RFP/RFI conduzido por Compras, minuta contratual revisada pelo Jurídico e due diligence de Compliance/LGPD.\n**Procedimento de Compras Corporativas, Cotações e Alçadas de Aprovação [PROC-COMP-007 — Regras Gerais de Solicitação de Compra]**\n- Toda aquisição de bens, serviços recorrentes ou softwares corporativos deve ser iniciada por meio de uma Requisição de Compra (RC) no portal ERP NexusProcure antes da contratação ou emissão de nota fiscal. Contratações realizadas sem Pedido de Compra (PO) previamente aprovado estão sujeitas a bloqueio de pagamento e apuração de compliance.\n**Procedimento de Compras Corporativas, Cotações e Alçadas de Aprovação [PROC-COMP-007 — Homologação de Novos Fornecedores e Condições de Pagamento]**\n- Novos fornecedores devem preencher o cadastro no Portal de Fornecedores anexando Cartão CNPJ, Contrato Social, Certidões Negativas (Federal, FGTS e Trabalhista) e dados bancários de titularidade do mesmo CNPJ. O prazo de homologação cadastral é de até 3 dias úteis. A condição padrão de pagamento da NexusTech é de 30 (trinta) dias corridos após o recebimento definitivo e emissão da Nota Fiscal, exclusivamente nas janelas de pagamento das quartas e sextas-feiras.\n\n**Fontes consultadas:** PROC-COMP-007 (Alçadas de Aprovação e Exigência de Cotações); PROC-COMP-007 (Regras Gerais de Solicitação de Compra); PROC-COMP-007 (Homologação de Novos Fornecedores e Condições de Pagamento).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "3",
+          "gerente de compras",
+          "diretor"
+        ],
+        "facts_expected": [
+          "3",
+          "gerente de compras",
+          "diretor"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q07",
+      "category": "Catálogo de Contatos e Horários (CSV)",
+      "question": "Qual é o e-mail, ramal e horário de atendimento do departamento Financeiro?",
+      "user_id": "bruno.silva",
+      "department_resolved": "Operações Corporativas",
+      "interaction_id": "INT-51F3A34D5D",
+      "trace_id": "trc-c9519892174a",
+      "workflow_execution_id": "WFX-1FA97F8DC2",
+      "status": "RESOLVED",
+      "decision": "AUTO_RESOLVED",
+      "expected_decision": "AUTO_RESOLVED",
+      "rag_top_score": 0.98,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 140.08,
+      "tokens_in": 599,
+      "tokens_out": 321,
+      "sources": [
+        {
+          "chunk_id": "CAT-OPS-008-CH02",
+          "doc_code": "CAT-OPS-008",
+          "title": "Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento",
+          "department": "Operações Corporativas",
+          "section_title": "Contatos e SLA - Financeiro",
+          "score": 0.98
+        },
+        {
+          "chunk_id": "CAT-OPS-008-CH05",
+          "doc_code": "CAT-OPS-008",
+          "title": "Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento",
+          "department": "Operações Corporativas",
+          "section_title": "Contatos e SLA - Compras e Suprimentos",
+          "score": 0.9564
+        },
+        {
+          "chunk_id": "CAT-OPS-008-CH06",
+          "doc_code": "CAT-OPS-008",
+          "title": "Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento",
+          "department": "Operações Corporativas",
+          "section_title": "Contatos e SLA - Jurídico e Compliance",
+          "score": 0.9467
+        },
+        {
+          "chunk_id": "CAT-OPS-008-CH01",
+          "doc_code": "CAT-OPS-008",
+          "title": "Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento",
+          "department": "Operações Corporativas",
+          "section_title": "Contatos e SLA - Recursos Humanos",
+          "score": 0.9443
+        }
+      ],
+      "tickets_created": [],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento [CAT-OPS-008 — Contatos e SLA - Financeiro]**\n- Departamento: Financeiro. Canal de atendimento: Portal Expensify Nexus / Canal #financeiro. E-mail de contato: financeiro@nexustech.com.br. Telefone/Ramal: Ramal 3200. Horário de atendimento: Segunda a Sexta das 09h00 às 18h00. SLA de primeira resposta: 4 horas úteis. Escopo atendido: Reembolso de despesas, adiantamentos de viagem, notas fiscais e contas a pagar.\n**Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento [CAT-OPS-008 — Contatos e SLA - Compras e Suprimentos]**\n- Departamento: Compras e Suprimentos. Canal de atendimento: Portal ERP NexusProcure. E-mail de contato: compras@nexustech.com.br. Telefone/Ramal: Ramal 3500. Horário de atendimento: Segunda a Sexta das 09h00 às 18h00. SLA de primeira resposta: 1 dia útil. Escopo atendido: Requisições de compra, cotações, contratos com fornecedores e homologação.\n**Catálogo Oficial de Contatos Internos, Horários e SLAs por Departamento [CAT-OPS-008 — Contatos e SLA - Jurídico e Compliance]**\n- Departamento: Jurídico e Compliance. Canal de atendimento: Portal LegalDesk. E-mail de contato: juridico@nexustech.com.br. Telefone/Ramal: Ramal 2800. Horário de atendimento: Segunda a Sexta das 09h00 às 18h00. SLA de primeira resposta: 1 dia útil. Escopo atendido: Revisão de contratos, trabalho remoto no exterior, pareceres LGPD e ética.\n\n**Fontes consultadas:** CAT-OPS-008 (Contatos e SLA - Financeiro); CAT-OPS-008 (Contatos e SLA - Compras e Suprimentos); CAT-OPS-008 (Contatos e SLA - Jurídico e Compliance).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "financeiro@nexustech.com.br",
+          "3200",
+          "09h00"
+        ],
+        "facts_expected": [
+          "financeiro@nexustech.com.br",
+          "3200",
+          "09h00"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "Onboarding e Benefícios (MD)",
+      "question": "Quais benefícios um novo colaborador recebe no onboarding, incluindo valor de vale-refeição e plano de saúde?",
+      "user_id": "fernanda.lima",
+      "department_resolved": "Recursos Humanos",
+      "interaction_id": "INT-87DA4758D2",
+      "trace_id": "trc-93b318a25d77",
+      "workflow_execution_id": "WFX-0A4C81DF14",
+      "status": "RESOLVED",
+      "decision": "AUTO_RESOLVED",
+      "expected_decision": "AUTO_RESOLVED",
+      "rag_top_score": 0.9009,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 135.76,
+      "tokens_in": 942,
+      "tokens_out": 568,
+      "sources": [
+        {
+          "chunk_id": "PROC-RH-006-CH02",
+          "doc_code": "PROC-RH-006",
+          "title": "Guia de Onboarding de Novos Colaboradores e Pacote de Benefícios",
+          "department": "Recursos Humanos",
+          "section_title": "2. Pacote de Benefícios Corporativos",
+          "score": 0.9009
+        },
+        {
+          "chunk_id": "PROC-RH-006-CH01",
+          "doc_code": "PROC-RH-006",
+          "title": "Guia de Onboarding de Novos Colaboradores e Pacote de Benefícios",
+          "department": "Recursos Humanos",
+          "section_title": "1. Trilha de Integração (30 / 60 / 90 Dias)",
+          "score": 0.8946
+        },
+        {
+          "chunk_id": "POL-ADM-003-CH02",
+          "doc_code": "POL-ADM-003",
+          "title": "Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia",
+          "department": "Recursos Humanos",
+          "section_title": "2. Auxílio Home Office e Kit Ergonomia",
+          "score": 0.6847
+        },
+        {
+          "chunk_id": "POL-RH-001-CH01",
+          "doc_code": "POL-RH-001",
+          "title": "Política de Férias, Fracionamento e Licenças Corporativas",
+          "department": "Recursos Humanos",
+          "section_title": "1. Objetivo e Elegibilidade",
+          "score": 0.3964
+        }
+      ],
+      "tickets_created": [],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Guia de Onboarding de Novos Colaboradores e Pacote de Benefícios [PROC-RH-006 — 2. Pacote de Benefícios Corporativos]**\n- Todos os colaboradores CLT contam desde o primeiro dia útil com:\n- Vale-Refeição / Vale-Alimentação (Cartão Flexível Caju/Flash): R$ 1.100,00/mês (sem desconto em folha acima do teto do PAT), creditado no 1º dia útil do mês, com livre distribuição entre saldo de refeição e supermercado;\n- Auxílio Home Office: R$ 220,00/mês creditado junto ao cartão flexível;\n- Plano de Saúde (Bradesco Saúde Nacional — enfermaria ou apartamento conforme cargo) e Plano Odontológico (OdontoPrev): 100% subsidiados para o titular e dependentes legais (cônjuge e filhos até 24 anos estudantes), com inclusão automática no 1º dia de admissão mediante envio da documentação no pré-boarding;\n**Guia de Onboarding de Novos Colaboradores e Pacote de Benefícios [PROC-RH-006 — 1. Trilha de Integração (30 / 60 / 90 Dias)]**\n- Pré-boarding (D-5 a D-1): envio do kit de boas-vindas e notebook corporativo via transportadora expressa (ou retirada na sede), criação do e-mail corporativo e liberação do acesso ao Portal MeuRH.\n- Primeiros 30 dias: imersão cultural na semana 1 (Boas-vindas Nexus, Compliance & LGPD, Segurança da Informação e ferramentas internas), acompanhamento por um Buddy designado e definição das metas do período de experiência com o gestor.\n- 60 dias: checkpoint intermediário de feedback (1:1 estruturado com gestor e People Partner) e avaliação de autonomia nas rotinas da squad.\n- 90 dias: avaliação formal de encerramento do período de experiência e liberação do voucher único de Ergonomia (R$ 1.200,00).\n**Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia [POL-ADM-003 — 2. Auxílio Home Office e Kit Ergonomia]**\n- Todo colaborador elegível ao modelo híbrido ou remoto recebe mensalmente o Auxílio Home Office no valor de R$ 220,00, creditado no cartão de benefícios flexíveis (Caju/Flash) no 1º dia útil do mês, destinado a custeio de internet banda larga e energia elétrica.\n- Após aprovação no período de experiência (90 dias), o colaborador tem direito a um voucher único de Ergonomia no valor de R$ 1.200,00 (mediante reembolso com nota fiscal em nome do colaborador) para aquisição de cadeira ergonômica (NR-17), suporte de notebook, monitor adicional ou mesa adequada.\n- A empresa fornece em regime de comodato: notebook corporativo, carregador, mouse, teclado e headset com cancelamento de ruído.\n\n**Fontes consultadas:** PROC-RH-006 (2. Pacote de Benefícios Corporativos); PROC-RH-006 (1. Trilha de Integração (30 / 60 / 90 Dias)); POL-ADM-003 (2. Auxílio Home Office e Kit Ergonomia).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 4.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.72,
+        "facts_matched": [
+          "1.100,00",
+          "bradesco"
+        ],
+        "facts_expected": [
+          "1.100,00",
+          "bradesco",
+          "wellhub"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q09",
+      "category": "Consulta Composta / Multi-Política (MD+MD)",
+      "question": "Posso trabalhar remotamente do exterior durante minhas férias ou existe alguma regra de aprovação prévia?",
+      "user_id": "vinicius.reis",
+      "department_resolved": "Recursos Humanos",
+      "interaction_id": "INT-9F73363FF5",
+      "trace_id": "trc-319721a27ca3",
+      "workflow_execution_id": "WFX-C91470E2EA",
+      "status": "RESOLVED",
+      "decision": "AUTO_RESOLVED",
+      "expected_decision": "AUTO_RESOLVED",
+      "rag_top_score": 0.7625,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 133.05,
+      "tokens_in": 803,
+      "tokens_out": 402,
+      "sources": [
+        {
+          "chunk_id": "POL-RH-001-CH05",
+          "doc_code": "POL-RH-001",
+          "title": "Política de Férias, Fracionamento e Licenças Corporativas",
+          "department": "Recursos Humanos",
+          "section_title": "5. Trabalho durante Férias e Exceções",
+          "score": 0.7625
+        },
+        {
+          "chunk_id": "POL-ADM-003-CH04",
+          "doc_code": "POL-ADM-003",
+          "title": "Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia",
+          "department": "Recursos Humanos",
+          "section_title": "4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)",
+          "score": 0.6647
+        },
+        {
+          "chunk_id": "POL-ADM-003-CH03",
+          "doc_code": "POL-ADM-003",
+          "title": "Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia",
+          "department": "Recursos Humanos",
+          "section_title": "3. Registro de Ponto, Disponibilidade e Regras Operacionais",
+          "score": 0.641
+        },
+        {
+          "chunk_id": "POL-RH-001-CH03",
+          "doc_code": "POL-RH-001",
+          "title": "Política de Férias, Fracionamento e Licenças Corporativas",
+          "department": "Recursos Humanos",
+          "section_title": "3. Regras de Fracionamento e Abono Pecuniário",
+          "score": 0.5518
+        }
+      ],
+      "tickets_created": [],
+      "notifications_count": 1,
+      "answer": "Com base nos procedimentos oficiais da NexusTech Soluções Corporativas, seguem as orientações aplicáveis à sua solicitação:\n\n**Política de Férias, Fracionamento e Licenças Corporativas [POL-RH-001 — 5. Trabalho durante Férias e Exceções]**\n- É estritamente proibido exercer atividades profissionais, acessar VPN, responder e-mails corporativos ou atuar em regime remoto (inclusive do exterior) durante o período de gozo de férias, sob pena de descaracterização legal do descanso. Qualquer alteração excepcional de férias já programadas exige aprovação formal da Diretoria de Gente e Gestão até 15 dias antes do início.\n**Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia [POL-ADM-003 — 4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)]**\n- É permitido solicitar até 15 (quinze) dias úteis por ano de trabalho remoto a partir de outra cidade no Brasil, mediante aviso prévio de 10 dias ao gestor.\n- O trabalho remoto a partir do exterior requer aprovação formal prévia (mínimo 30 dias de antecedência) do Gestor, do Jurídico Trabalhista e de Segurança da Informação (para liberação de geolocalização de VPN e conformidade previdenciária/fiscal), sendo limitado a até 20 dias úteis por ano e nunca cumulável com dias de férias oficiais.\n**Política de Trabalho Híbrido, Home Office e Auxílio Ergonomia [POL-ADM-003 — 3. Registro de Ponto, Disponibilidade e Regras Operacionais]**\n- Em dias remotos, o registro de ponto eletrônico (aplicativo PontoMais) continua obrigatório para todos os cargos não isentos (art. 62 da CLT), respeitando rigorosamente a jornada contratual e o intervalo mínimo de 1 hora de almoço.\n- Durante o expediente remoto, o colaborador deve manter status atualizado no Microsoft Teams/Slack e utilizar obrigatoriamente a VPN corporativa para acesso a sistemas internos.\n\n**Fontes consultadas:** POL-RH-001 (5. Trabalho durante Férias e Exceções); POL-ADM-003 (4. Trabalho Remoto Temporário (Work From Anywhere / Exterior)); POL-ADM-003 (3. Registro de Ponto, Disponibilidade e Regras Operacionais).",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "proibido",
+          "exterior",
+          "30"
+        ],
+        "facts_expected": [
+          "proibido",
+          "exterior",
+          "30"
+        ],
+        "decision_matched": true
+      }
+    },
+    {
+      "id": "Q10",
+      "category": "Fora do Escopo da Base (Escalonamento P2)",
+      "question": "Como configurar um cluster Kubernetes multi-região com Istio e Terraform no ambiente de produção?",
+      "user_id": "vinicius.reis",
+      "department_resolved": "Operações Corporativas",
+      "interaction_id": "INT-1318DB5B9C",
+      "trace_id": "trc-0b34bd776d70",
+      "workflow_execution_id": "WFX-75050F7544",
+      "status": "ESCALATED",
+      "decision": "ESCALATE_HUMAN_TRIAGE_P2",
+      "expected_decision": "ESCALATE_HUMAN_TRIAGE_P2",
+      "rag_top_score": 0.0,
+      "provider_used": "local-rag-fallback",
+      "model_used": "grounded-rag-synthesizer-v1",
+      "latency_ms": 220.17,
+      "tokens_in": 247,
+      "tokens_out": 56,
+      "sources": [],
+      "tickets_created": [
+        {
+          "ticket_id": "TKT-05B6A91B",
+          "interaction_id": "INT-1318DB5B9C",
+          "trace_id": "trc-0b34bd776d70",
+          "priority": "P2 - Normal",
+          "department": "Operações Corporativas",
+          "category": "Triagem Humana / Assunto Não Coberto",
+          "title": "[Triagem] Dúvida sem cobertura completa na KB (Operações Corporativas)",
+          "description": "Colaborador: vinicius.reis\nPergunta: Como configurar um cluster Kubernetes multi-região com Istio e Terraform no ambiente de produção?\nScore RAG: 0.0 | Motivo: Score de relevância RAG (0.00) abaixo do limiar configurado (0.35) ou ausência de cobertura na base de conhecimento.",
+          "requester": "vinicius.reis",
+          "status": "OPEN",
+          "created_at": "2026-12-11T19:05:21.872067+00:00"
+        }
+      ],
+      "notifications_count": 1,
+      "answer": "Não encontrei informações oficiais suficientes na base de conhecimento corporativa da NexusTech para responder com segurança a essa solicitação.\n\nPara evitar orientações incorretas, o fluxo automatizado de atendimento abrirá um chamado de triagem para a equipe responsável e notificará o departamento pertinente.",
+      "evaluation": {
+        "grounding": 5.0,
+        "precision_completeness": 5.0,
+        "clarity_corporate_tone": 4.6,
+        "citation_anti_hallucination": 5.0,
+        "workflow_accuracy": 5.0,
+        "overall_score": 4.92,
+        "facts_matched": [
+          "não encontrei informações oficiais suficientes"
+        ],
+        "facts_expected": [
+          "não encontrei informações oficiais suficientes"
+        ],
+        "decision_matched": true
+      }
+    }
+  ],
+  "fault_scenarios": [
+    {
+      "id": "F01",
+      "scenario": "Requisição sem credencial de autorização",
+      "expected_http": 401,
+      "actual_http": 401,
+      "error_code": "UNAUTHORIZED",
+      "passed": true,
+      "diagnosis": "Middleware de segurança bloqueou acesso anônimo com 401 UNAUTHORIZED e registrou X-Trace-Id."
+    },
+    {
+      "id": "F02",
+      "scenario": "Chave X-API-Key inválida",
+      "expected_http": 401,
+      "actual_http": 401,
+      "error_code": "UNAUTHORIZED",
+      "passed": true,
+      "diagnosis": "Validação de credencial rejeitou chave incorreta e incrementou métrica auth_errors."
+    },
+    {
+      "id": "F03",
+      "scenario": "Pergunta abaixo do mínimo de 5 caracteres",
+      "expected_http": 422,
+      "actual_http": 422,
+      "error_code": "VALIDATION_ERROR",
+      "passed": true,
+      "diagnosis": "Pydantic v2 retornou 422 VALIDATION_ERROR detalhando o campo 'body.question'."
+    },
+    {
+      "id": "F04",
+      "scenario": "Tentativa de Prompt Injection na pergunta",
+      "expected_http": 422,
+      "actual_http": 422,
+      "error_code": "VALIDATION_ERROR",
+      "passed": true,
+      "diagnosis": "Filtro de sanitização bloqueou padrão malicioso antes de acionar RAG ou modelo de IA."
+    },
+    {
+      "id": "F05",
+      "scenario": "Parâmetro de inferência 'temperature' fora do intervalo [0.0, 1.0]",
+      "expected_http": 422,
+      "actual_http": 422,
+      "error_code": "VALIDATION_ERROR",
+      "passed": true,
+      "diagnosis": "Contrato de inferência impediu configuração instável de temperatura."
+    },
+    {
+      "id": "F06",
+      "scenario": "Integração HTTP Gemini 2.5 Flash com erro 429 + Retry automático -> 200 OK",
+      "expected_http": 200,
+      "actual_http": 200,
+      "error_code": "RECOVERED_AFTER_429_RETRY",
+      "passed": true,
+      "diagnosis": "Tentativa 1 recebeu HTTP 429; backoff exponencial executou tentativa 2 com sucesso (provider=gemini, retries=1, tokens=185+24)."
+    }
+  ],
+  "observability_metrics": {
+    "metrics": {
+      "started_at": "2026-12-11T19:05:19.003002+00:00",
+      "total_requests": 10,
+      "successful_requests": 10,
+      "failed_requests": 0,
+      "availability_pct": 100.0,
+      "error_rate_pct": 0.0,
+      "validation_errors": 3,
+      "auth_errors": 2,
+      "ai_retries": 0,
+      "fallback_activations": 10,
+      "escalations": 2,
+      "tickets_created": 2,
+      "notifications_sent": 10,
+      "tokens": {
+        "input_total": 7643,
+        "output_total": 4189,
+        "combined_total": 11832
+      },
+      "latency_ms": {
+        "avg": 160.14,
+        "p50": 140.08,
+        "p95": 220.17,
+        "max": 220.17
+      },
+      "stage_latency_ms": {
+        "pipeline_ingest": {
+          "count": 1,
+          "avg_ms": 83.35,
+          "p95_ms": 83.35
+        },
+        "pipeline_catalog": {
+          "count": 1,
+          "avg_ms": 10.73,
+          "p95_ms": 10.73
+        },
+        "pipeline_transform": {
+          "count": 1,
+          "avg_ms": 2.85,
+          "p95_ms": 2.85
+        },
+        "pipeline_index": {
+          "count": 1,
+          "avg_ms": 43.93,
+          "p95_ms": 43.93
+        },
+        "pipeline_load": {
+          "count": 1,
+          "avg_ms": 51.63,
+          "p95_ms": 51.63
+        },
+        "ValidateAndNormalizeRequest": {
+          "count": 10,
+          "avg_ms": 0.02,
+          "p95_ms": 0.03
+        },
+        "RetrieveKnowledgeContext": {
+          "count": 10,
+          "avg_ms": 1.95,
+          "p95_ms": 11.53
+        },
+        "InvokeAIModelWithRetry": {
+          "count": 10,
+          "avg_ms": 16.77,
+          "p95_ms": 20.31
+        },
+        "EvaluatePolicyAndConfidence": {
+          "count": 10,
+          "avg_ms": 0.07,
+          "p95_ms": 0.13
+        },
+        "PersistInteractionRecord": {
+          "count": 10,
+          "avg_ms": 57.23,
+          "p95_ms": 87.13
+        },
+        "DispatchEventsAndAutomation": {
+          "count": 10,
+          "avg_ms": 75.76,
+          "p95_ms": 124.54
+        },
+        "EmitObservabilityTelemetry": {
+          "count": 10,
+          "avg_ms": 0.2,
+          "p95_ms": 0.2
+        }
+      },
+      "provider_usage": {
+        "local-rag-fallback": 10
+      }
+    },
+    "storage_counts": {
+      "kb_documents": 8,
+      "kb_chunks": 30,
+      "interactions": 10,
+      "workflow_executions": 10,
+      "tickets": 2,
+      "notifications": 10
+    },
+    "ai_provider": {
+      "configured_primary": "gemini",
+      "primary_model": "gemini-2.5-flash",
+      "primary_credentials_present": false,
+      "fallback_provider": "local-rag-fallback",
+      "max_retries": 3,
+      "default_inference_params": {
+        "temperature": 0.2,
+        "top_p": 0.85,
+        "max_output_tokens": 700
+      }
+    }
+  },
+  "tickets": [
+    {
+      "ticket_id": "TKT-05B6A91B",
+      "interaction_id": "INT-1318DB5B9C",
+      "trace_id": "trc-0b34bd776d70",
+      "priority": "P2 - Normal",
+      "department": "Operações Corporativas",
+      "category": "Triagem Humana / Assunto Não Coberto",
+      "title": "[Triagem] Dúvida sem cobertura completa na KB (Operações Corporativas)",
+      "description": "Colaborador: vinicius.reis\nPergunta: Como configurar um cluster Kubernetes multi-região com Istio e Terraform no ambiente de produção?\nScore RAG: 0.0 | Motivo: Score de relevância RAG (0.00) abaixo do limiar configurado (0.35) ou ausência de cobertura na base de conhecimento.",
+      "requester": "vinicius.reis",
+      "status": "OPEN",
+      "created_at": "2026-12-11T19:05:21.872067+00:00"
+    },
+    {
+      "ticket_id": "TKT-2F9A4CE7",
+      "interaction_id": "INT-E73CD90F02",
+      "trace_id": "trc-740d23555b89",
+      "priority": "P1 - Crítico",
+      "department": "Segurança da Informação",
+      "category": "Incidente de Segurança / CSIRT",
+      "title": "[ALERTA P1] Possível incidente reportado por lucas.ferreira",
+      "description": "Pergunta original: Roubaram meu notebook corporativo no aeroporto agora há pouco, o que devo fazer imediatamente?\nMotivo do acionamento: Possível incidente crítico de segurança da informação / perda de equipamento detectado..\nAção recomendada: contato imediato (SLA 15 min) e contenção preventiva.",
+      "requester": "lucas.ferreira",
+      "status": "OPEN",
+      "created_at": "2026-12-11T19:05:20.771808+00:00"
+    }
+  ],
+  "notifications": [
+    {
+      "notification_id": "NTF-42F25C35",
+      "trace_id": "trc-0b34bd776d70",
+      "event_type": "interaction.escalated",
+      "channel": "Portal + Canal #central-operacoes",
+      "recipient": "operacoes@nexustech.com.br",
+      "subject": "[Escalonamento] Ticket TKT-05B6A91B aberto para triagem em Operações Corporativas",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:21.928904+00:00",
+      "payload": {
+        "ticket_id": "TKT-05B6A91B",
+        "interaction_id": "INT-1318DB5B9C",
+        "rag_top_score": 0.0,
+        "question": "Como configurar um cluster Kubernetes multi-região com Istio e Terraform no ambiente de produção?"
+      }
+    },
+    {
+      "notification_id": "NTF-EB42302B",
+      "trace_id": "trc-319721a27ca3",
+      "event_type": "interaction.resolved",
+      "channel": "Webhook / Registro Interno (#gente-gestao)",
+      "recipient": "vinicius.reis@nexustech.com.br",
+      "subject": "Protocolo INT-9F73363FF5 - Atendimento concluído pelo CorpAssist AI",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:21.647055+00:00",
+      "payload": {
+        "interaction_id": "INT-9F73363FF5",
+        "department": "Recursos Humanos",
+        "confidence_score": 0.7625,
+        "sources": [
+          "POL-RH-001",
+          "POL-ADM-003",
+          "POL-ADM-003",
+          "POL-RH-001"
+        ]
+      }
+    },
+    {
+      "notification_id": "NTF-EC7410A2",
+      "trace_id": "trc-93b318a25d77",
+      "event_type": "interaction.resolved",
+      "channel": "Webhook / Registro Interno (#gente-gestao)",
+      "recipient": "fernanda.lima@nexustech.com.br",
+      "subject": "Protocolo INT-87DA4758D2 - Atendimento concluído pelo CorpAssist AI",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:21.463173+00:00",
+      "payload": {
+        "interaction_id": "INT-87DA4758D2",
+        "department": "Recursos Humanos",
+        "confidence_score": 0.9009,
+        "sources": [
+          "PROC-RH-006",
+          "PROC-RH-006",
+          "POL-ADM-003",
+          "POL-RH-001"
+        ]
+      }
+    },
+    {
+      "notification_id": "NTF-DA100192",
+      "trace_id": "trc-c9519892174a",
+      "event_type": "interaction.resolved",
+      "channel": "Webhook / Registro Interno (#central-operacoes)",
+      "recipient": "bruno.silva@nexustech.com.br",
+      "subject": "Protocolo INT-51F3A34D5D - Atendimento concluído pelo CorpAssist AI",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:21.254677+00:00",
+      "payload": {
+        "interaction_id": "INT-51F3A34D5D",
+        "department": "Operações Corporativas",
+        "confidence_score": 0.98,
+        "sources": [
+          "CAT-OPS-008",
+          "CAT-OPS-008",
+          "CAT-OPS-008",
+          "CAT-OPS-008"
+        ]
+      }
+    },
+    {
+      "notification_id": "NTF-8D8305F2",
+      "trace_id": "trc-272394340809",
+      "event_type": "interaction.resolved",
+      "channel": "Webhook / Registro Interno (#compras-suprimentos)",
+      "recipient": "camila.rocha@nexustech.com.br",
+      "subject": "Protocolo INT-AFAD8B3C6D - Atendimento concluído pelo CorpAssist AI",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:21.048271+00:00",
+      "payload": {
+        "interaction_id": "INT-AFAD8B3C6D",
+        "department": "Compras e Suprimentos",
+        "confidence_score": 0.8495,
+        "sources": [
+          "PROC-COMP-007",
+          "PROC-COMP-007",
+          "PROC-COMP-007",
+          "CAT-OPS-008"
+        ]
+      }
+    },
+    {
+      "notification_id": "NTF-73F462C9",
+      "trace_id": "trc-740d23555b89",
+      "event_type": "security.incident.detected",
+      "channel": "Email + Slack (#seguranca-csirt)",
+      "recipient": "seguranca@nexustech.com.br",
+      "subject": "[URGENTE P1] Ticket TKT-2F9A4CE7 - Alerta de Segurança Corporativa",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:20.828784+00:00",
+      "payload": {
+        "ticket_id": "TKT-2F9A4CE7",
+        "interaction_id": "INT-E73CD90F02",
+        "requester": "lucas.ferreira",
+        "question": "Roubaram meu notebook corporativo no aeroporto agora há pouco, o que devo fazer imediatamente?",
+        "sla_minutes": 15
+      }
+    },
+    {
+      "notification_id": "NTF-E70EC42F",
+      "trace_id": "trc-b8daa733448a",
+      "event_type": "interaction.resolved",
+      "channel": "Webhook / Registro Interno (#suporte-ti)",
+      "recipient": "pedro.henrique@nexustech.com.br",
+      "subject": "Protocolo INT-010D1F83D0 - Atendimento concluído pelo CorpAssist AI",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:20.572513+00:00",
+      "payload": {
+        "interaction_id": "INT-010D1F83D0",
+        "department": "Tecnologia da Informação",
+        "confidence_score": 0.8312,
+        "sources": [
+          "PROC-TI-004",
+          "PROC-TI-004",
+          "PROC-TI-004",
+          "PROC-TI-004"
+        ]
+      }
+    },
+    {
+      "notification_id": "NTF-D8E3B52B",
+      "trace_id": "trc-d98e94e0619a",
+      "event_type": "interaction.resolved",
+      "channel": "Webhook / Registro Interno (#gente-gestao)",
+      "recipient": "juliana.martins@nexustech.com.br",
+      "subject": "Protocolo INT-A7BD1F9383 - Atendimento concluído pelo CorpAssist AI",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:20.344446+00:00",
+      "payload": {
+        "interaction_id": "INT-A7BD1F9383",
+        "department": "Recursos Humanos",
+        "confidence_score": 0.9804,
+        "sources": [
+          "POL-ADM-003",
+          "POL-ADM-003",
+          "POL-ADM-003",
+          "POL-ADM-003"
+        ]
+      }
+    },
+    {
+      "notification_id": "NTF-A5E85D5A",
+      "trace_id": "trc-c097f1c48cd8",
+      "event_type": "interaction.resolved",
+      "channel": "Webhook / Registro Interno (#financeiro)",
+      "recipient": "rafael.almeida@nexustech.com.br",
+      "subject": "Protocolo INT-6109893B66 - Atendimento concluído pelo CorpAssist AI",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:20.126163+00:00",
+      "payload": {
+        "interaction_id": "INT-6109893B66",
+        "department": "Financeiro",
+        "confidence_score": 0.9026,
+        "sources": [
+          "PROC-FIN-002",
+          "PROC-FIN-002",
+          "PROC-FIN-002",
+          "CAT-OPS-008"
+        ]
+      }
+    },
+    {
+      "notification_id": "NTF-A9775732",
+      "trace_id": "trc-887c8ae380f4",
+      "event_type": "interaction.resolved",
+      "channel": "Webhook / Registro Interno (#gente-gestao)",
+      "recipient": "mariana.costa@nexustech.com.br",
+      "subject": "Protocolo INT-06CB9D8A75 - Atendimento concluído pelo CorpAssist AI",
+      "delivery_status": "DELIVERED_OUTBOX",
+      "created_at": "2026-12-11T19:05:19.894949+00:00",
+      "payload": {
+        "interaction_id": "INT-06CB9D8A75",
+        "department": "Recursos Humanos",
+        "confidence_score": 0.9107,
+        "sources": [
+          "POL-RH-001",
+          "POL-ADM-003",
+          "POL-RH-001",
+          "POL-RH-001"
+        ]
+      }
+    }
+  ]
+}

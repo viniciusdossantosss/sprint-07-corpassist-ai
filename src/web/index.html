@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CorpAssist AI — Assistente Inteligente de Procedimentos Corporativos</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">CA</div>
+        <div>
+          <h1>CorpAssist AI</h1>
+          <p>NexusTech Soluções Corporativas &bull; Atendimento Automatizado com IA &amp; RAG</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span id="badge-provider" class="badge badge-info">Provedor: carregando...</span>
+        <span id="badge-health" class="badge badge-success">API Saudável</span>
+        <a href="/docs" target="_blank" class="btn-outline">Swagger / OpenAPI</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="chat">1. Assistente Inteligente</button>
+      <button class="tab-btn" data-tab="kb">2. Pipeline &amp; Base de Conhecimento</button>
+      <button class="tab-btn" data-tab="automation">3. Automação, Workflows &amp; Tickets</button>
+      <button class="tab-btn" data-tab="observability">4. Observabilidade &amp; Logs</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: ASSISTENTE -->
+    <section id="tab-chat" class="tab-panel active">
+      <div class="chat-grid">
+        <div class="card chat-main">
+          <div class="card-header">
+            <div>
+              <h2>Consulta de Procedimentos Corporativos</h2>
+              <p class="subtitle">Pergunte sobre férias, reembolsos, home office, suporte de TI, segurança/LGPD, compras ou benefícios.</p>
+            </div>
+            <div class="auth-mini">
+              <label for="api-key-input">X-API-Key:</label>
+              <input id="api-key-input" type="text" value="corpassist-dev-key-2026" />
+            </div>
+          </div>
+
+          <div class="quick-prompts">
+            <span class="quick-label">Exemplos rápidos:</span>
+            <button class="chip" data-q="Como funciona o fracionamento de férias e qual o prazo mínimo para solicitar?">Férias e fracionamento</button>
+            <button class="chip" data-q="Qual o limite diário de alimentação para reembolso de viagem e em quantos dias devo enviar a nota fiscal?">Reembolso de viagem</button>
+            <button class="chip" data-q="Roubaram meu notebook corporativo hoje cedo, o que devo fazer imediatamente?">Incidente P1 (Notebook)</button>
+            <button class="chip" data-q="Para uma compra de R$ 28.000, quantas cotações são obrigatórias e quem aprova?">Compras e alçada</button>
+            <button class="chip" data-q="Como configurar um cluster Kubernetes multi-região na produção?">Fora da base (Escalonamento)</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages">
+            <div class="msg msg-assistant">
+              <div class="msg-meta"><strong>CorpAssist AI</strong> &bull; Sistema pronto</div>
+              <div class="msg-body">
+                Olá! Sou o assistente oficial de procedimentos da <strong>NexusTech</strong>. Envie sua dúvida abaixo para consultar a base de conhecimento corporativa, gerar a resposta fundamentada por IA e executar o fluxo automatizado de registro e atendimento.
+              </div>
+            </div>
+          </div>
+
+          <form id="ask-form" class="ask-form">
+            <div class="form-row">
+              <select id="dept-select" aria-label="Departamento">
+                <option value="">Departamento (automático)</option>
+                <option value="Recursos Humanos">Recursos Humanos</option>
+                <option value="Financeiro">Financeiro</option>
+                <option value="Tecnologia da Informação">Tecnologia da Informação</option>
+                <option value="Segurança da Informação">Segurança da Informação</option>
+                <option value="Compras e Suprimentos">Compras e Suprimentos</option>
+              </select>
+              <input id="user-id-input" type="text" value="vinicius.reis" placeholder="ID do colaborador" />
+              <label class="param-label">Temp:
+                <input id="temp-input" type="number" min="0" max="1" step="0.1" value="0.2" />
+              </label>
+            </div>
+            <div class="input-row">
+              <input id="question-input" type="text" placeholder="Digite sua dúvida sobre procedimentos internos..." required minlength="5" />
+              <button type="submit" id="send-btn" class="btn-primary">Enviar Consulta</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="side-stack">
+          <div class="card">
+            <h3>Diagnóstico da Última Execução</h3>
+            <div id="exec-summary" class="kv-list">
+              <p class="muted">Envie uma pergunta ou aguarde o carregamento da última interação registrada.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Estados do Workflow Executado</h3>
+            <ol id="workflow-steps-list" class="steps-timeline">
+              <li class="muted">Nenhum workflow selecionado.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>Fontes Recuperadas (RAG)</h3>
+            <div id="rag-sources-list" class="sources-list">
+              <p class="muted">Os trechos consultados na base corporativa aparecerão aqui.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: BASE DE CONHECIMENTO -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="kpi-row" id="kb-kpis"></div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Catálogo de Documentos da Base de Conhecimento (Pipeline ETL)</h2>
+            <p class="subtitle">Fontes ingeridas (.md, .json, .csv), catalogadas no padrão Data Catalog, limpas e indexadas em BM25 + TF-IDF.</p>
+          </div>
+          <button id="reindex-btn" class="btn-primary">Reexecutar Pipeline ETL</button>
+        </div>
+        <div class="table-wrap">
+          <table id="kb-docs-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Documento</th>
+                <th>Departamento</th>
+                <th>Formato</th>
+                <th>Versão</th>
+                <th>Palavras</th>
+                <th>Chunks</th>
+                <th>Responsável</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Teste Direto de Busca no Índice RAG</h3>
+        <div class="input-row">
+          <input id="kb-search-input" type="text" placeholder="Ex.: abono pecuniário férias, reembolso alimentação, alçada compras..." />
+          <button id="kb-search-btn" class="btn-primary">Buscar Chunks</button>
+        </div>
+        <div id="kb-search-results" class="sources-list" style="margin-top: 14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AUTOMAÇÃO -->
+    <section id="tab-automation" class="tab-panel">
+      <div class="kpi-row" id="auto-kpis"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>Tickets Abertos Automaticamente</h2>
+          <p class="subtitle">Gerados por regras de incidente crítico (P1) ou escalonamento por baixa confiança (P2).</p>
+          <div class="table-wrap">
+            <table id="tickets-table">
+              <thead>
+                <tr>
+                  <th>Ticket</th>
+                  <th>Prioridade</th>
+                  <th>Departamento</th>
+                  <th>Solicitante</th>
+                  <th>Título</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Notificações Disparadas pelo Barramento</h2>
+          <p class="subtitle">Eventos <code>security.incident.detected</code>, <code>interaction.escalated</code> e <code>interaction.resolved</code>.</p>
+          <div class="table-wrap">
+            <table id="notifications-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Evento</th>
+                  <th>Canal</th>
+                  <th>Destinatário</th>
+                  <th>Entrega</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Histórico de Interações e Execuções de Workflow</h2>
+        <div class="table-wrap">
+          <table id="interactions-table">
+            <thead>
+              <tr>
+                <th>Interação</th>
+                <th>Trace ID</th>
+                <th>Departamento</th>
+                <th>Pergunta</th>
+                <th>Provedor</th>
+                <th>Score RAG</th>
+                <th>Status</th>
+                <th>Latência</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: OBSERVABILIDADE -->
+    <section id="tab-observability" class="tab-panel">
+      <div class="kpi-row" id="obs-kpis"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Latência Média e P95 por Etapa do Workflow</h3>
+          <div class="table-wrap">
+            <table id="stages-table">
+              <thead>
+                <tr>
+                  <th>Etapa / Estado</th>
+                  <th>Execuções</th>
+                  <th>Média (ms)</th>
+                  <th>P95 (ms)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Uso de Provedores e Consumo de Tokens</h3>
+          <div id="provider-metrics" class="kv-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Logs Estruturados (JSONL) com Trace ID</h2>
+            <p class="subtitle">Rastreabilidade ponta a ponta para diagnóstico de integrações, retentativas e falhas.</p>
+          </div>
+          <button id="refresh-obs-btn" class="btn-outline-dark">Atualizar Telemetria</button>
+        </div>
+        <div class="table-wrap">
+          <table id="logs-table">
+            <thead>
+              <tr>
+                <th>Timestamp (UTC)</th>
+                <th>Nível</th>
+                <th>Trace ID</th>
+                <th>Componente</th>
+                <th>Evento</th>
+                <th>Mensagem</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
