@@ -79,16 +79,16 @@ Cada resposta foi avaliada em cinco dimensões numa escala de **1,0 a 5,0**:
 
 AMAZON WEB SERVICES. **Amazon Bedrock User Guide**. Seattle: Amazon Web Services, 2026. Disponível em: https://docs.aws.amazon.com/bedrock/. Acesso em: 11 dez. 2026.
 
+AMAZON WEB SERVICES. **AWS Glue Developer Guide**: Data Catalog and Crawlers. Seattle: Amazon Web Services, 2026. Disponível em: https://docs.aws.amazon.com/glue/. Acesso em: 11 dez. 2026.
+
 AMAZON WEB SERVICES. **AWS Step Functions Developer Guide**. Seattle: Amazon Web Services, 2026. Disponível em: https://docs.aws.amazon.com/step-functions/. Acesso em: 11 dez. 2026.
 
-AMAZON WEB SERVICES. **AWS Glue Developer Guide: Data Catalog**. Seattle: Amazon Web Services, 2026. Disponível em: https://docs.aws.amazon.com/glue/. Acesso em: 11 dez. 2026.
+GOOGLE AI FOR DEVELOPERS. **Gemini API Documentation**: Text Generation, System Instructions and Inference Parameters. Mountain View: Google, 2026. Disponível em: https://ai.google.dev/gemini-api/docs. Acesso em: 11 dez. 2026.
 
-GOOGLE AI FOR DEVELOPERS. **Gemini API Documentation: Text Generation and System Instructions**. Mountain View: Google, 2026. Disponível em: https://ai.google.dev/gemini-api/docs. Acesso em: 11 dez. 2026.
+LEWIS, Patrick *et al.* Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *In*: ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS), 33., 2020, [*s. l.*]. **Anais** [...]. Red Hook: Curran Associates, 2020. p. 9459-9474.
 
-LEWIS, Patrick et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. In: **ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS)**, 33., 2020. Anais [...]. Red Hook: Curran Associates, 2020. p. 9459–9474.
+N8N GMBH. **n8n Documentation**: Workflow Automation, Webhooks and Error Handling. Berlin: n8n, 2026. Disponível em: https://docs.n8n.io/. Acesso em: 11 dez. 2026.
 
-N8N GMBH. **n8n Documentation: Workflow Automation and Webhook Triggers**. Berlin: n8n, 2026. Disponível em: https://docs.n8n.io/. Acesso em: 11 dez. 2026.
+RAMÍREZ, Sebastián. **FastAPI Framework Documentation**. [*S. l.*], 2026. Disponível em: https://fastapi.tiangolo.com/. Acesso em: 11 dez. 2026.
 
-RAMÍREZ, Sebastián. **FastAPI Documentation**. 2026. Disponível em: https://fastapi.tiangolo.com/. Acesso em: 11 dez. 2026.
-
-ROBERTSON, Stephen; ZARAGOZA, Hugo. The Probabilistic Relevance Framework: BM25 and Beyond. **Foundations and Trends in Information Retrieval**, Boston, v. 3, n. 4, p. 333–389, 2009.
+ROBERTSON, Stephen; ZARAGOZA, Hugo. The Probabilistic Relevance Framework: BM25 and Beyond. **Foundations and Trends in Information Retrieval**, Boston, v. 3, n. 4, p. 333-389, 2009.
