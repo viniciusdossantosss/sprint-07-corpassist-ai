@@ -77,11 +77,11 @@ Cada resposta foi avaliada em cinco dimensões numa escala de **1,0 a 5,0**:
 
 ## 5. Referências Bibliográficas (ABNT NBR 6023)
 
-AMAZON WEB SERVICES. **Amazon Bedrock User Guide**. Seattle: Amazon Web Services, 2026. Disponível em: https://docs.aws.amazon.com/bedrock/. Acesso em: 11 dez. 2026.
+AMAZON WEB SERVICES. **Amazon Bedrock User Guide**. Seattle: Amazon Web Services, 2026a. Disponível em: https://docs.aws.amazon.com/bedrock/. Acesso em: 11 dez. 2026.
 
-AMAZON WEB SERVICES. **AWS Glue Developer Guide**: Data Catalog and Crawlers. Seattle: Amazon Web Services, 2026. Disponível em: https://docs.aws.amazon.com/glue/. Acesso em: 11 dez. 2026.
+AMAZON WEB SERVICES. **AWS Glue Developer Guide**: Data Catalog and Crawlers. Seattle: Amazon Web Services, 2026b. Disponível em: https://docs.aws.amazon.com/glue/. Acesso em: 11 dez. 2026.
 
-AMAZON WEB SERVICES. **AWS Step Functions Developer Guide**. Seattle: Amazon Web Services, 2026. Disponível em: https://docs.aws.amazon.com/step-functions/. Acesso em: 11 dez. 2026.
+AMAZON WEB SERVICES. **AWS Step Functions Developer Guide**. Seattle: Amazon Web Services, 2026c. Disponível em: https://docs.aws.amazon.com/step-functions/. Acesso em: 11 dez. 2026.
 
 GOOGLE AI FOR DEVELOPERS. **Gemini API Documentation**: Text Generation, System Instructions and Inference Parameters. Mountain View: Google, 2026. Disponível em: https://ai.google.dev/gemini-api/docs. Acesso em: 11 dez. 2026.
 
