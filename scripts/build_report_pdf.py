@@ -36,6 +36,10 @@ def esc(val: Any) -> str:
     return html.escape("" if val is None else str(val))
 
 
+def fmt_br(val: float, decimals: int = 2) -> str:
+    return f"{val:.{decimals}f}".replace(".", ",")
+
+
 def build_html(data: dict[str, Any], repo_url: str) -> str:
     kpis = data["summary_kpis"]
     rub = kpis["rubric_averages"]
@@ -44,6 +48,14 @@ def build_html(data: dict[str, Any], repo_url: str) -> str:
     faults = data["fault_scenarios"]
     obs = data["observability_metrics"]["metrics"]
     tickets = data["tickets"]
+
+    repo_url_esc = esc(repo_url)
+    if repo_url.startswith(("http://", "https://")):
+        repo_link_cover = f'<a href="{repo_url_esc}" style="color:#7dd3fc; text-decoration:underline;">{repo_url_esc}</a>'
+        repo_link_inline = f'<a href="{repo_url_esc}" style="color:#1e3a8a; text-decoration:underline;">{repo_url_esc}</a>'
+    else:
+        repo_link_cover = f'<span style="color:#7dd3fc;">{repo_url_esc}</span>'
+        repo_link_inline = f"<code>{repo_url_esc}</code>"
 
     # Carrega imagens base64 para embutir com fidelidade total no PDF
     img_chart_rag = img_data_uri(EVID_DIR / "chart_rag_scores_and_quality.png")
@@ -506,12 +518,12 @@ def build_html(data: dict[str, Any], repo_url: str) -> str:
       <div class="cover-kpi"><div class="val">8 docs / 30</div><div class="lbl">Base Corporativa (MD, JSON, CSV) e Chunks RAG</div></div>
       <div class="cover-kpi"><div class="val">13 / 13</div><div class="lbl">Testes Automatizados (pytest) Aprovados</div></div>
       <div class="cover-kpi"><div class="val">100%</div><div class="lbl">Acurácia nas Decisões do Workflow (10/10)</div></div>
-      <div class="cover-kpi"><div class="val">{kpis['avg_overall_quality_score']:.2f} / 5,0</div><div class="lbl">Nota Média de Qualidade das Respostas</div></div>
+      <div class="cover-kpi"><div class="val">{fmt_br(kpis['avg_overall_quality_score'], 2)} / 5,0</div><div class="lbl">Nota Média de Qualidade das Respostas</div></div>
     </div>
 
     <div class="cover-box">
       <h3>Link do Projeto e Artefatos Executáveis (Passo 13)</h3>
-      <p><strong>Repositório / Código-Fonte:</strong> <span style="color:#7dd3fc;">{esc(repo_url)}</span></p>
+      <p><strong>Repositório / Código-Fonte:</strong> {repo_link_cover}</p>
       <p><strong>Estrutura incluída no repositório:</strong> Aplicação FastAPI + Web Dashboard (<code>src/</code>), Base de Conhecimento (<code>data/raw/</code>), Pipeline ETL (<code>src/pipeline/</code>), Motor de Workflow e Event Bus (<code>src/automation/</code>), Templates <strong>n8n</strong> e <strong>AWS Step Functions / EventBridge / Lambda</strong> (<code>automation/</code>), Suíte <code>pytest</code> (<code>tests/</code>) e Documentação Técnica (<code>docs/</code>).</p>
     </div>
   </div>
@@ -522,7 +534,7 @@ def build_html(data: dict[str, Any], repo_url: str) -> str:
     <div><strong>Cenário Corporativo:</strong> NexusTech Soluções Corporativas Ltda.</div>
     <div><strong>Arquivo Entregável:</strong> viniciusreis_desafiosprint07.pdf</div>
     <div><strong>Modelo Principal Selecionado:</strong> Google Gemini 2.5 Flash (+ Multi-Provedor)</div>
-    <div><strong>Data da Entrega:</strong> 11 de dezembro de 2026</div>
+    <div><strong>Data da Entrega:</strong> 16 de dezembro de 2026</div>
   </div>
 </section>
 
@@ -1028,7 +1040,7 @@ payload = {{
 <section class="page-break">
   <h2 class="sub-title" style="margin-top:0;">5.2. Passo 11 — Avaliação da Qualidade das Respostas e Indicadores de Observabilidade</h2>
   <p>
-    Cada uma das 10 respostas foi avaliada em uma rubrica objetiva de cinco critérios (escala de 1,0 a 5,0), alcançando <strong>média global de {kpis['avg_overall_quality_score']:.2f}/5,00</strong>: Aderência à Base (<strong>{rub['grounding']:.2f}</strong>), Precisão e Completude (<strong>{rub['precision_completeness']:.2f}</strong>), Clareza e Tom Corporativo (<strong>{rub['clarity_corporate_tone']:.2f}</strong>), Citação de Fontes / Anti-Alucinação (<strong>{rub['citation_anti_hallucination']:.2f}</strong>) e Acurácia do Workflow (<strong>{rub['workflow_accuracy']:.2f}</strong>).
+    Cada uma das 10 respostas foi avaliada em uma rubrica objetiva de cinco critérios (escala de 1,0 a 5,0), alcançando <strong>média global de {fmt_br(kpis['avg_overall_quality_score'], 2)}/5,00</strong>: Aderência à Base (<strong>{fmt_br(rub['grounding'], 2)}</strong>), Precisão e Completude (<strong>{fmt_br(rub['precision_completeness'], 2)}</strong>), Clareza e Tom Corporativo (<strong>{fmt_br(rub['clarity_corporate_tone'], 2)}</strong>), Citação de Fontes / Anti-Alucinação (<strong>{fmt_br(rub['citation_anti_hallucination'], 2)}</strong>) e Acurácia do Workflow (<strong>{fmt_br(rub['workflow_accuracy'], 2)}</strong>).
   </p>
 
   <table>
@@ -1152,7 +1164,7 @@ payload = {{
       <li><strong>Ação 2 (Passos 4–6):</strong> Base corporativa com 8 documentos (MD/JSON/CSV); pipeline ETL de 5 estágios com Data Catalog (padrão AWS Glue) e índice híbrido BM25+TF-IDF; consulta RAG integrada à aplicação e à API.</li>
       <li><strong>Ação 3 (Passos 7–9):</strong> Workflow de 7 estados registrando 100% das interações (SQLite + JSONL); abertura automática de tickets (P1/P2) e disparo de notificações; documentação completa e templates prontos para n8n e AWS Step Functions/EventBridge.</li>
       <li><strong>Ação 4 (Passos 10–12):</strong> 13 testes <code>pytest</code> aprovados + 10 perguntas diversificadas + 6 cenários de falha; avaliação em rubrica 1–5 (4,90/5,00) com gráficos e screenshots; limitações e roadmap de melhorias fundamentados.</li>
-      <li><strong>Ação 5 (Passo 13):</strong> Relatório consolidado em PDF gerado sob o nome exato <code>viniciusreis_desafiosprint07.pdf</code> e repositório Git local inicializado, organizado e pronto para publicação.</li>
+      <li><strong>Ação 5 (Passo 13):</strong> Relatório consolidado em PDF gerado sob o nome exato <code>viniciusreis_desafiosprint07.pdf</code> e repositório publicado no GitHub ({repo_link_inline}), pronto para entrega no AVA.</li>
     </ul>
   </div>
 
@@ -1184,7 +1196,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Gera o PDF oficial viniciusreis_desafiosprint07.pdf")
     parser.add_argument(
         "--repo-url",
-        default="[INSIRA AQUI O LINK DO REPOSITÓRIO GITHUB OU GOOGLE DRIVE ANTES DO ENVIO NO AVA]",
+        default="https://github.com/viniciusdossantosss/sprint-07-corpassist-ai",
         help="Link público do repositório GitHub ou pasta Google Drive para constar na capa do PDF.",
     )
     args = parser.parse_args()
